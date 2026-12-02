@@ -26,7 +26,7 @@ export default function ServiceForm({
   submitting = false,
   onSubmit,
 }: ServiceFormProps) {
-  const [name, setName] = useState(initialData?.serviceName|| "");
+  const [name, setName] = useState(initialData?.name|| "");
   const [category, setCategory] = useState(initialData?.category || "Hair");
   const [description, setDescription] = useState(initialData?.description || "");
   const [price, setPrice] = useState(

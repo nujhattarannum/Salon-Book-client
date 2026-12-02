@@ -52,12 +52,12 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     if (isPending) return;
 
     if (!user) {
-      router.replace("/sign-in");
+      router.replace("/signIn");
       return;
     }
 
     if (user.isBlocked) {
-      router.replace("/sign-in?error=blocked");
+      router.replace("/signIn?error=blocked");
       return;
     }
 
@@ -75,7 +75,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const handleLogout = async () => {
     try {
       await authClient.signOut();
-      router.push("/sign-in");
+      router.push("/signIn");
     } catch (error) {
       console.error("Logout failed:", error);
     }

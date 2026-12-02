@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -26,6 +25,11 @@ const Navbar = () => {
   const router = useRouter();
 
   const user = session?.user;
+  const role = (user as  {role: string}) ?.role;
+  const profileHref =
+    role === "admin"
+      ? "/dashboard/admin/profile"
+      : "/dashboard/customer/profile";
 
   // Sign Out
   const handleSignOut = async () => {
@@ -40,11 +44,8 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-100">
-
       <nav className="max-w-[1450px] mx-auto px-6 md:px-12 py-4">
-
         <div className="flex items-center justify-between">
-
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <span className="font-editorial text-3xl md:text-4xl tracking-tight">
@@ -55,7 +56,6 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-10">
-
             <Link
               href="/"
               className="text-sm hover:text-[#C87D6B] transition"
@@ -76,12 +76,10 @@ const Navbar = () => {
             >
               About
             </Link>
-
           </div>
 
           {/* Right Side */}
           <div className="hidden md:flex items-center gap-5">
-
             <button
               aria-label="Search"
               className="hover:text-[#C87D6B] transition"
@@ -91,12 +89,10 @@ const Navbar = () => {
 
             <div className="h-6 w-px bg-neutral-300" />
 
-            {!isPending && (
-              user ? (
-
+            {!isPending &&
+              (user ? (
                 /* Logged In User */
                 <div className="relative">
-
                   <button
                     onClick={() => setProfileOpen(!profileOpen)}
                     className="flex items-center gap-2"
@@ -112,7 +108,6 @@ const Navbar = () => {
                       ) : (
                         <UserRound size={21} />
                       )}
-
                     </div>
 
                     <span className="text-sm font-medium">
@@ -125,30 +120,23 @@ const Navbar = () => {
                         profileOpen ? "rotate-180" : ""
                       }`}
                     />
-
                   </button>
 
                   {/* Profile Dropdown */}
                   {profileOpen && (
-
                     <div className="absolute right-0 top-14 w-60 bg-white border border-neutral-100 shadow-xl rounded-md py-2">
-
                       {/* User Information */}
                       <div className="px-4 py-3 border-b border-neutral-100">
-
-                        <p className="font-medium text-sm">
-                          {user.name}
-                        </p>
+                        <p className="font-medium text-sm">{user.name}</p>
 
                         <p className="text-xs text-neutral-500 mt-1">
                           {user.email}
                         </p>
-
                       </div>
 
                       {/* My Profile */}
                       <Link
-                        href="/profile"
+                        href={profileHref}
                         onClick={() => setProfileOpen(false)}
                         className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-neutral-50 transition"
                       >
@@ -158,7 +146,7 @@ const Navbar = () => {
 
                       {/* dashboard */}
                       <Link
-                        href={`/dashboard/${user?.role ?? ""}`}
+                        href={`/dashboard/${role ?? ""}`}
                         onClick={() => setProfileOpen(false)}
                         className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-neutral-50 transition"
                       >
@@ -177,9 +165,7 @@ const Navbar = () => {
                     </div>
                   )}
                 </div>
-
               ) : (
-
                 /* Not Logged In */
                 <>
                   <Link
@@ -196,10 +182,7 @@ const Navbar = () => {
                     Sign Up
                   </Link>
                 </>
-
-              )
-            )}
-
+              ))}
           </div>
 
           {/* Mobile Menu Button */}
@@ -210,44 +193,29 @@ const Navbar = () => {
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-
         </div>
 
         {/* Mobile Menu */}
         {menuOpen && (
-
           <div className="md:hidden mt-5 border-t pt-5 flex flex-col gap-5">
-
-            <Link
-              href="/"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link href="/" onClick={() => setMenuOpen(false)}>
               Home
             </Link>
 
-            <Link
-              href="/services"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link href="/services" onClick={() => setMenuOpen(false)}>
               Browse Services
             </Link>
 
-            <Link
-              href="/about"
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link href="/about" onClick={() => setMenuOpen(false)}>
               About
             </Link>
 
-            {!isPending && (
-              user ? (
-
+            {!isPending &&
+              (user ? (
                 <>
                   {/* Mobile User Info */}
                   <div className="flex items-center gap-3 border-t pt-4">
-
                     <div className="w-10 h-10 rounded-full bg-[#F5E8E4] text-[#C87D6B] flex items-center justify-center overflow-hidden">
-
                       {user.image ? (
                         <img
                           src={user.image}
@@ -257,30 +225,21 @@ const Navbar = () => {
                       ) : (
                         <UserRound size={21} />
                       )}
-
                     </div>
 
                     <div>
-                      <p className="text-sm font-medium">
-                        {user.name}
-                      </p>
+                      <p className="text-sm font-medium">{user.name}</p>
 
-                      <p className="text-xs text-neutral-500">
-                        {user.email}
-                      </p>
+                      <p className="text-xs text-neutral-500">{user.email}</p>
                     </div>
-
                   </div>
 
-                  <Link
-                    href="/profile"
-                    onClick={() => setMenuOpen(false)}
-                  >
+                  <Link href={profileHref} onClick={() => setMenuOpen(false)}>
                     My Profile
                   </Link>
 
                   <Link
-                    href={`/dashboard/${user?.role ?? ""}`}
+                    href={`/dashboard/${role ?? ""}`}
                     onClick={() => setMenuOpen(false)}
                   >
                     dashboard
@@ -292,16 +251,10 @@ const Navbar = () => {
                   >
                     Sign Out
                   </button>
-
                 </>
-
               ) : (
-
                 <>
-                  <Link
-                    href="/signIn"
-                    onClick={() => setMenuOpen(false)}
-                  >
+                  <Link href="/signIn" onClick={() => setMenuOpen(false)}>
                     Sign In
                   </Link>
 
@@ -313,10 +266,7 @@ const Navbar = () => {
                     Sign Up
                   </Link>
                 </>
-
-              )
-            )}
-
+              ))}
           </div>
         )}
       </nav>
