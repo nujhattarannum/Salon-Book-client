@@ -24,7 +24,8 @@ export default function EditServicePage() {
       try {
         setLoading(true);
         const data = await apiRequest<{ service?: SalonServiceItem  } & SalonServiceItem >(
-          `/services/${id}`
+          `/services/${id}`,
+          { method: "GET", requireAuth: true }
         );
         setService(data.service || data);
       } catch (err) {
@@ -43,6 +44,7 @@ export default function EditServicePage() {
       await apiRequest(`/admin/services/${id}`, {
         method: "PUT",
         body: JSON.stringify(payload),
+        requireAuth: true,
       });
       toast.success("Service updated successfully.");
       router.push("/dashboard/admin/services");

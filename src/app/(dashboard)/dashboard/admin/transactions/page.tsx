@@ -16,7 +16,9 @@ export default function AdminTransactionsPage() {
         setLoading(true);
         const data = await apiRequest<
           { transactions?: TransactionRecord[] } | TransactionRecord[]
-        >("/admin/transactions");
+        >("/admin/transactions",
+           { method: "GET", requireAuth: true }
+        );
         setTransactions(Array.isArray(data) ? data : data.transactions || []);
       } catch (err) {
         toast.error(

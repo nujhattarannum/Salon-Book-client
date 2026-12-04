@@ -24,7 +24,8 @@ export default function AdminDashboardPage() {
       try {
         setLoading(true);
         const data = await apiRequest<{ stats?: AdminStats } & AdminStats>(
-          "/admin/stats"
+          "/admin/stats",
+            { method: "GET", requireAuth: true }
         );
         setStats(data.stats || data);
       } catch (err) {

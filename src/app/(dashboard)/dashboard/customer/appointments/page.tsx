@@ -35,7 +35,9 @@ export default function CustomerAppointmentsPage() {
         const data = await apiRequest<
           | { appointments?: CustomerAppointmentItem[] }
           | CustomerAppointmentItem[]
-        >(`/customer/appointments${query}`);
+        >(`/customer/appointments${query}`,
+           { method: "GET", requireAuth: true }
+        );
 
         if (isMounted) {
           setAppointments(Array.isArray(data) ? data : data.appointments || []);
@@ -74,16 +76,17 @@ export default function CustomerAppointmentsPage() {
           await apiRequest("/customer/appointments/confirm-checkout", {
             method: "POST",
             body: JSON.stringify({ sessionId }),
+              requireAuth: true 
           });
           toast.success("Payment completed! Your appointment is now marked as paid.");
 
-          const query = userEmail
-            ? `?customerEmail=${encodeURIComponent(userEmail)}`
-            : "";
-          const data = await apiRequest<
-            | { appointments?: CustomerAppointmentItem[] }
+          const query = userEmail ? `?customerEmail=${encodeURIComponent(userEmail)}`  : "";
+          
+          const data = await apiRequest< { appointments?: CustomerAppointmentItem[] }
             | CustomerAppointmentItem[]
-          >(`/customer/appointments${query}`);
+          >(`/customer/appointments${query}`,
+           { method : "GET", requireAuth: true }
+          );
           setAppointments(Array.isArray(data) ? data : data.appointments || []);
         } catch (err) {
           toast.error(
@@ -106,6 +109,7 @@ export default function CustomerAppointmentsPage() {
       await apiRequest(`/customer/appointments/${cancelTarget._id}/cancel`, {
         method: "PATCH",
         body: JSON.stringify({ customerEmail: userEmail }),
+        requireAuth: true 
       });
       toast.success("Pending appointment cancelled.");
       setAppointments((prev) =>
@@ -132,6 +136,7 @@ export default function CustomerAppointmentsPage() {
         {
           method: "POST",
           body: JSON.stringify({ customerEmail: userEmail }),
+          requireAuth: true 
         }
       );
 

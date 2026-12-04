@@ -18,7 +18,12 @@ const FeaturedSalonServices = () => {
       try {
         const res = await apiRequest<
           { services: SalonServiceItem[] } | SalonServiceItem[]
-        >("/services");
+        >("/services",
+          {
+  method: "GET",
+  requireAuth: false,
+}
+        );
 
         // Supports either an array or an object containing services
         const serviceList = Array.isArray(res)

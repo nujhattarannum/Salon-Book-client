@@ -10,10 +10,11 @@ import {
   ArrowLeft,
   Calendar,
   AlertCircle,
-  CheckCircle2,
+ 
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+import { apiRequest } from "@/lib/api";
 
 interface ServiceDetail {
   _id: string;
@@ -51,28 +52,27 @@ export default function ServiceDetailsPage() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (!serviceId) return;
+useEffect(() => {
+    if (sessionLoading || !serviceId) return;
+
+    if (!user) {
+      router.replace(
+        `/signIn?callbackUrl=${encodeURIComponent(`/services/${serviceId}`)}`
+      );
+      return;
+    }
 
     const loadService = async () => {
       setLoading(true);
       setErrorMessage("");
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-        const res = await fetch(`${baseUrl}/services/${serviceId}`);
+        const data = await apiRequest<{ service?: ServiceDetail } | ServiceDetail>(
+          `/services/${serviceId}`,
+          { method: "GET", requireAuth: true }
+        );
 
-        if (res.status === 400 || res.status === 404) {
-          setErrorMessage("We couldn't find that service. The link may be invalid or no longer available.");
-          setService(null);
-          return;
-        }
-
-        if (!res.ok) {
-          throw new Error("Failed to load service details.");
-        }
-
-        const data = await res.json();
-        const found: ServiceDetail | undefined = data.service || data;
+const found: ServiceDetail | undefined =
+  "service" in data ? data.service : (data as ServiceDetail);
 
         if (!found || !found._id) {
           setErrorMessage("Invalid service ID. Please select a valid service.");
@@ -81,15 +81,20 @@ export default function ServiceDetailsPage() {
         }
 
         setService(found);
-      } catch {
-        setErrorMessage("Unable to load service details right now. Please try again later.");
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : "Unable to load service details right now. Please try again later.";
+        setErrorMessage(message);
+        setService(null);
       } finally {
         setLoading(false);
       }
     };
 
     loadService();
-  }, [serviceId]);
+  }, [serviceId, sessionLoading, user, router]);
 
  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +106,7 @@ export default function ServiceDetailsPage() {
     }
 
     if (!user) {
-      router.push(`/sign-in?callbackUrl=${encodeURIComponent(`/services/${service._id}`)}`);
+      router.push(`/signIn?callbackUrl=${encodeURIComponent(`/services/${service._id}`)}`);
       return;
     }
 
@@ -117,28 +122,21 @@ export default function ServiceDetailsPage() {
 
     setSubmitting(true);
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      const res = await fetch(`${baseUrl}/appointments`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          serviceId: service._id,
-          serviceName: service.name,
-          price: service.price,
-          duration: service.duration,
-          date: appointmentDate,
-          time: appointmentTime,
-          notes: notes.trim(),
-          customerId: user.id,
-          customerEmail: user.email,
-        }),
-      });
-
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(result.message || "Could not submit your appointment request.");
-      }
+     await apiRequest("/appointments", {
+  method: "POST",
+  requireAuth: true,
+  body: JSON.stringify({
+    serviceId: service._id,
+    serviceName: service.name,
+    price: service.price,
+    duration: service.duration,
+    date: appointmentDate,
+    time: appointmentTime,
+    notes: notes.trim(),
+    customerId: user.id,
+    customerEmail: user.email,
+  }),
+});
 
       toast.success("Appointment request submitted! We look forward to welcoming you.");
       setAppointmentDate("");

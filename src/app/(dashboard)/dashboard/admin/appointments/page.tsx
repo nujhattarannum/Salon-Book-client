@@ -17,7 +17,9 @@ export default function AdminAppointmentsPage() {
         setLoading(true);
         const data = await apiRequest<
           { appointments?: AppointmentItem[] } | AppointmentItem[]
-        >("/admin/appointments");
+        >("/admin/appointments",
+          { method: "GET", requireAuth: true }
+        );
         setAppointments(Array.isArray(data) ? data : data.appointments || []);
       } catch (err) {
         toast.error(

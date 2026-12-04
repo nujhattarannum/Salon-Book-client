@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SalonBook – Client
 
-## Getting Started
+SalonBook is a salon appointment booking platform where customers can explore salon services, book appointments, manage their bookings, and make online payments. Administrators can manage salon services, appointments, and users through a dedicated admin dashboard.
 
-First, run the development server:
+This repository contains the frontend of the SalonBook application, built with Next.js and React.
+
+## ✨ Important Features
+
+- **User Authentication**
+  - Sign up and sign in using Better Auth.
+  - Google authentication.
+  - Role-based access for customers and administrators.
+
+- **Home Page**
+  - Attractive landing page.
+  - Featured salon services.
+  - Service browsing and details.
+
+- **Customer Dashboard**
+  - View customer dashboard.
+  - Manage personal profile information.
+  - View appointments.
+  - Pay for confirmed appointments using Stripe Checkout.
+
+- **Admin Dashboard**
+  - Manage salon services.
+  - Add and update services.
+  - Manage customer appointments.
+  - Manage users.
+  - Block and unblock users.
+  - View transactions.
+
+- **Profile Management**
+  - Update name.
+  - Update profile image using an image URL.
+  - Update phone number.
+  - View account email and role.
+
+- **Payment System**
+  - Stripe Checkout integration.
+  - Payment success and cancellation pages.
+  - Payment status updates through the backend webhook.
+
+- **User Experience**
+  - Responsive design.
+  - Toast notifications for success and error messages.
+  - Loading states and interactive UI components.
+
+## 🛠️ Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- Better Auth
+- Stripe
+- React Hot Toast
+
+## 📦 Installation Instructions
+
+### 1. Clone the repository
+
+```bash
+git clone <CLIENT_REPOSITORY_URL>
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd salon-Book-Client
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the root directory.
+
+Add the required environment variables:
+
+```env
+NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_BETTER_AUTH_URL=
+```
+
+Fill in the appropriate local backend and Better Auth URLs.
+
+### 5. Run the project locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser and visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔐 Required Environment Variables
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend API URL |
+| `NEXT_PUBLIC_BETTER_AUTH_URL` | Better Auth server URL |
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 Live Website
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Live Website:** [Add your deployed website URL here](YOUR_LIVE_WEBSITE_URL)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔗 Repository Links
 
-## Deploy on Vercel
+- **Client Repository:** [GitHub Client Repository](YOUR_CLIENT_REPOSITORY_URL)
+- **Server Repository:** [GitHub Server Repository](YOUR_SERVER_REPOSITORY_URL)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

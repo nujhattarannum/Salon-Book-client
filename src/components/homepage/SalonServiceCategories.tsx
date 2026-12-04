@@ -12,6 +12,7 @@ import {
   Heart,
   ArrowUpRight,
 } from "lucide-react";
+import { apiRequest } from "@/lib/api";
 
 interface SalonService {
   _id: string;
@@ -39,14 +40,13 @@ const SalonServiceCategories = () => {
 
   useEffect(() => {
     const fetchCategories = async () => {
-      try {
-        const res = await fetch("http://localhost:8000/services");
-
-        if (!res.ok) {
-          throw new Error("Failed to fetch categories");
-        }
-
-        const data = await res.json();
+    try {
+        const data = await apiRequest<
+          { services?: SalonService[] } | SalonService[]
+        >("/services", {
+          method: "GET",
+          requireAuth: false,
+        });
 
         const serviceList : SalonService[] = Array.isArray(data)
           ? data

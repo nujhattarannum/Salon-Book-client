@@ -54,7 +54,8 @@ export default function CustomerOverviewPage() {
           ? `?customerEmail=${encodeURIComponent(user.email)}`
           : "";
         const data = await apiRequest<{ stats?: CustomerStats } & CustomerStats>(
-          `/customer/stats${query}`
+          `/customer/stats${query}`,
+           { method: "GET", requireAuth: true }
         );
         setStats(data.stats || data);
       } catch (err) {

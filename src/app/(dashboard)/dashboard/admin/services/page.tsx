@@ -23,7 +23,9 @@ useEffect(() => {
 
       const data = await apiRequest<
         { services?: SalonServiceItem[] } | SalonServiceItem[]
-      >("/admin/services");
+      >("/admin/services",
+         { method: "GET", requireAuth: true }
+      );
 
       setServices(
         Array.isArray(data) ? data : data.services || []
@@ -48,6 +50,7 @@ useEffect(() => {
       await apiRequest(`/admin/services/${service._id}`, {
         method: "PUT",
         body: JSON.stringify({ isActive: !service.isActive }),
+        requireAuth: true,
       });
       toast.success(
         `Service marked as ${!service.isActive ? "active" : "inactive"}.`
@@ -68,6 +71,7 @@ useEffect(() => {
     try {
       await apiRequest(`/admin/services/${deleteTarget._id}`, {
         method: "DELETE",
+        requireAuth: true,
       });
       toast.success("Service deleted successfully.");
       setServices((prev) => prev.filter((s) => s._id !== deleteTarget._id));

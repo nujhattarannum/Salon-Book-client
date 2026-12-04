@@ -18,6 +18,7 @@ export default function NewServicePage() {
       await apiRequest("/admin/services", {
         method: "POST",
         body: JSON.stringify(payload),
+        requireAuth: true,
       });
       toast.success("Service created successfully.");
       router.push("/dashboard/admin/services");

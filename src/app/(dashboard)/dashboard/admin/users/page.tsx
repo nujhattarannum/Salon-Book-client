@@ -20,7 +20,9 @@ export default function AdminUsersPage() {
         setLoading(true);
         const data = await apiRequest<
           { users?: AdminUserRecord[] } | AdminUserRecord[]
-        >("/admin/users");
+        >("/admin/users",
+           { method: "GET", requireAuth: true }
+        );
         setUsers(Array.isArray(data) ? data : data.users || []);
       } catch (err) {
         toast.error(err instanceof Error ? err.message : "Failed to load users.");
@@ -36,6 +38,7 @@ export default function AdminUsersPage() {
       await apiRequest(`/admin/users/${userId}/role`, {
         method: "PATCH",
         body: JSON.stringify({ role }),
+         requireAuth: true 
       });
       toast.success(`Role updated to ${role}.`);
       setUsers((prev) =>
@@ -52,6 +55,7 @@ export default function AdminUsersPage() {
       await apiRequest(`/admin/users/${uid}/block`, {
         method: "PATCH",
         body: JSON.stringify({ isBlocked: !userItem.isBlocked }),
+        requireAuth: true 
       });
       toast.success(
         userItem.isBlocked ? `${userItem.name} unblocked.` : `${userItem.name} blocked.`
