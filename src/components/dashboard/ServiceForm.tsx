@@ -1,7 +1,8 @@
+
 "use client";
 
-import React, { useState } from "react";
-import {SalonServiceItem } from "@/types/salon";
+import React, { useEffect, useState } from "react";
+import { SalonServiceItem } from "@/types/salon";
 
 export interface ServiceFormPayload {
   name: string;
@@ -10,6 +11,7 @@ export interface ServiceFormPayload {
   price: number;
   duration: number;
   image?: string;
+  imageFile?: File;
   isActive: boolean;
 }
 
@@ -26,27 +28,89 @@ export default function ServiceForm({
   submitting = false,
   onSubmit,
 }: ServiceFormProps) {
-  const [name, setName] = useState(initialData?.name|| "");
-  const [category, setCategory] = useState(initialData?.category || "Hair");
-  const [description, setDescription] = useState(initialData?.description || "");
+  const [name, setName] = useState(initialData?.name || "");
+  const [category, setCategory] = useState(initialData?.category || "");
+  const [description, setDescription] = useState(
+    initialData?.description || ""
+  );
+
   const [price, setPrice] = useState(
     initialData?.price !== undefined ? String(initialData.price) : ""
   );
+
   const [duration, setDuration] = useState(
-    initialData?.duration !== undefined ? String(initialData.duration) : "60"
+    initialData?.duration !== undefined
+      ? String(initialData.duration)
+      : "60"
   );
-  const [image, setImage] = useState(initialData?.image || "");
-  const [isActive, setIsActive] = useState(initialData?.isActive ?? true);
+
+  const [imageFile, setImageFile] = useState<File | undefined>();
+  const [imagePreview, setImagePreview] = useState(
+    initialData?.image || ""
+  );
+
+  const [isActive, setIsActive] = useState(
+    initialData?.isActive ?? true
+  );
+
+  const [imageError, setImageError] = useState("");
+
+  // Clean up temporary preview URLs
+  useEffect(() => {
+    if (imagePreview.startsWith("blob:")) {
+      return () => URL.revokeObjectURL(imagePreview);
+    }
+  }, [imagePreview]);
+
+  const handleImageChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    setImageError("");
+
+    if (!file.type.startsWith("image/")) {
+      setImageError("Please select a valid image file.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setImageError("Image size must be less than 10 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (Number(price) <= 0 || !Number.isFinite(Number(price))) {
+      return;
+    }
+
+    if (Number(duration) <= 0 || !Number.isFinite(Number(duration))) {
+      return;
+    }
+
+    if (!imageFile && !initialData?.image) {
+      setImageError("Please select a service image.");
+      return;
+    }
+
     await onSubmit({
       name: name.trim(),
       category: category.trim(),
       description: description.trim(),
       price: Number(price),
       duration: Number(duration),
-      image: image.trim(),
+      image: initialData?.image,
+      imageFile,
       isActive,
     });
   };
@@ -83,6 +147,7 @@ export default function ServiceForm({
             <option value="Skin & Facial">Skin & Facial</option>
             <option value="Nails">Nails</option>
             <option value="Spa & Massage">Spa & Massage</option>
+             <option value="Eye Care">Eye Care</option>
             <option value="Bridal & Makeup">Bridal & Makeup</option>
           </select>
         </div>
@@ -93,7 +158,7 @@ export default function ServiceForm({
           </label>
           <input
             type="number"
-            min="1"
+            min="0.01"
             step="0.01"
             required
             value={price}
@@ -108,8 +173,8 @@ export default function ServiceForm({
           </label>
           <input
             type="number"
-            min="10"
-            step="5"
+            min="1"
+            step="1"
             required
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
@@ -118,17 +183,42 @@ export default function ServiceForm({
         </div>
       </div>
 
+      {/* Service Image Upload */}
       <div>
         <label className="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5">
-          Image URL
+          Service Image
         </label>
+
         <input
-          type="url"
-          placeholder="https://..."
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
-          className="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-[#C87D6B]"
+          type="file"
+          accept="image/*"
+          required={!initialData?.image}
+          onChange={handleImageChange}
+          className="w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-[#C87D6B] file:px-4 file:py-2 file:text-white file:cursor-pointer"
         />
+
+        <p className="text-xs text-neutral-500 mt-1.5">
+          Select an image from your device. Maximum size: 10 MB.
+        </p>
+
+        {imageError && (
+          <p className="text-sm text-red-600 mt-2">
+            {imageError}
+          </p>
+        )}
+
+        {imagePreview && (
+          <div className="mt-4">
+            <p className="text-xs text-neutral-600 mb-2">
+              Image Preview
+            </p>
+            <img
+              src={imagePreview}
+              alt="Service preview"
+              className="h-40 w-48 rounded-lg border border-neutral-200 object-cover"
+            />
+          </div>
+        )}
       </div>
 
       <div>
