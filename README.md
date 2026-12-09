@@ -85,7 +85,7 @@ Create a `.env.local` file in the root directory.
 Add the required environment variables:
 
 ```env
-NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_API_URL= https://salon-book-server-iota.vercel.app
 NEXT_PUBLIC_BETTER_AUTH_URL=
 ```
 
@@ -107,7 +107,7 @@ http://localhost:3000
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | Backend API URL |
+| `NEXT_PUBLIC_API_URL` |https://salon-book-server-iota.vercel.app |
 | `NEXT_PUBLIC_BETTER_AUTH_URL` | Better Auth server URL |
 
 ## 🌐 Live Website
@@ -116,6 +116,6 @@ http://localhost:3000
 
 ## 🔗 Repository Links
 
-- **Client Repository:** [GitHub Client Repository](YOUR_CLIENT_REPOSITORY_URL)
-- **Server Repository:** [GitHub Server Repository](YOUR_SERVER_REPOSITORY_URL)
+- **Client Repository:** [GitHub Client Repository](https://github.com/nujhattarannum/Salon-Book-client)
+- **Server Repository:** [GitHub Server Repository](https://github.com/nujhattarannum/Salon-Book-Server)
 
