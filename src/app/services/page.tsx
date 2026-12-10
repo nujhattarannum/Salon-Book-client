@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-
+import { apiRequest } from "@/lib/api";
 import SalonCard from "@/components/shared/SalonCard";
 
 import {
@@ -33,38 +33,34 @@ const BrowseServicesContent = () => {
   const [sortOption, setSortOption] = useState("default");
 
   // Fetch services
-  useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const res = await fetch("http://localhost:8000/services");
+useEffect(() => {
+  const fetchServices = async () => {
+    try {
+      const data = await apiRequest<
+        SalonServiceItem[] | { services: SalonServiceItem[] }
+      >("/services", {
+        requireAuth: false,
+      });
 
-        if (!res.ok) {
-          throw new Error("Failed to fetch services");
-        }
+      const serviceList = Array.isArray(data)
+        ? data
+        : data.services || [];
 
-        const data = await res.json();
+      const activeServices = serviceList.filter(
+        (service) => service.isActive === true
+      );
 
-        const serviceList: SalonServiceItem[] = Array.isArray(data)
-          ? data
-          : data.services || [];
+      setServices(activeServices);
+    } catch (error) {
+      console.error("Error fetching services:", error);
+      setError("Unable to load services. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        // Only active services
-        const activeServices = serviceList.filter(
-          (service) => service.isActive === true
-        );
-
-        setServices(activeServices);
-
-      } catch (error) {
-        console.error("Error fetching services:", error);
-        setError("Unable to load services. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchServices();
-  }, []);
+  fetchServices();
+}, []);
 
   // Get unique categories
   const categories = [
