@@ -86,7 +86,7 @@ Add the required environment variables:
 
 ```env
 NEXT_PUBLIC_API_URL= https://salon-book-server-iota.vercel.app
-NEXT_PUBLIC_BETTER_AUTH_URL=
+NEXT_PUBLIC_BETTER_AUTH_URL= https://salon-book-server-ukmr.vercel.app 
 ```
 
 Fill in the appropriate local backend and Better Auth URLs.
@@ -107,15 +107,16 @@ http://localhost:3000
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_API_URL` |https://salon-book-server-iota.vercel.app |
-| `NEXT_PUBLIC_BETTER_AUTH_URL` | Better Auth server URL |
+| `NEXT_PUBLIC_API_URL` | Backend API base URL |
+| `NEXT_PUBLIC_BETTER_AUTH_URL` | Better Auth frontend base URL |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | ImgBB API key for uploading salon service images |
 
 ## 🌐 Live Website
 
-**Live Website:** [Add your deployed website URL here](YOUR_LIVE_WEBSITE_URL)
+**Live Website:** https://salon-book-server-ukmr.vercel.app
 
 ## 🔗 Repository Links
 
-- **Client Repository:** [GitHub Client Repository](https://github.com/nujhattarannum/Salon-Book-client)
-- **Server Repository:** [GitHub Server Repository](https://github.com/nujhattarannum/Salon-Book-Server)
+- **Client Repository:** (https://github.com/nujhattarannum/Salon-Book-client)
+- **Server Repository:** (https://github.com/nujhattarannum/Salon-Book-Server)
 

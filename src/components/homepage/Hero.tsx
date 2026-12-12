@@ -14,7 +14,7 @@ const Hero = () => {
             Look good · Feel amazing
           </p>
 
-          <h1 className="font-editorial text-5xl md:text-6xl lg:text-[76px] leading-[1.08] font-normal">
+          <h1 className="font-editorial text-4xl md:text-5xl lg:text-[72px] leading-[1.08] font-normal">
 
             Book Your
             <br />

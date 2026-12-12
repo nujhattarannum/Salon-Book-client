@@ -50,8 +50,7 @@ function SignInContent() {
 
       // Fetch active session to read the user's assigned role reliably
       const sessionRes = await authClient.getSession();
-      const role =
-        (sessionRes?.data?.user as UserWithRole | undefined)?.role ||
+      const role = (sessionRes?.data?.user as UserWithRole | undefined)?.role ||
         (data?.user as UserWithRole | undefined)?.role;
 
       const destination = getRedirectPathByRole(role);

@@ -102,7 +102,7 @@ const SalonServiceCategories = () => {
             <span className="w-12 md:w-20 h-px bg-neutral-400" />
           </div>
 
-          <h2 className="font-editorial text-4xl md:text-6xl mt-4 text-[#1E1E1E]">
+          <h2 className="font-editorial text-3xl md:text-5xl mt-4 text-[#1E1E1E]">
             Explore by Category
           </h2>
 

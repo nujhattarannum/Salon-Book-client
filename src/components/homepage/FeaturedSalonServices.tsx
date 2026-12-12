@@ -67,7 +67,7 @@ const FeaturedSalonServices = () => {
 
           </div>
 
-          <h2 className="font-editorial text-4xl md:text-6xl font-normal mt-4">
+          <h2 className="font-editorial text-3xl md:text-5xl font-normal mt-4">
             Featured Salon Services
           </h2>
 
